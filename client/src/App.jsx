@@ -1,8 +1,8 @@
 
 import { useState, useEffect } from "react";
 import "./App.css";
-
-
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 function App() {
   const [activePage, setActivePage] = useState("Overview");
@@ -25,7 +25,7 @@ const [apiError, setApiError] = useState("");
   const fetchDashboard = async () => {
     try {
       const response = await fetch(
-        "http://localhost:5000/api/dashboard"
+        `${API_BASE_URL}/api/dashboard`
       );
 
       if (!response.ok) {
@@ -148,7 +148,7 @@ const handleSubmit = async (event) => {
   }
 
   try {
-    const response = await fetch("http://localhost:5000/api/requests", {
+    const response = await fetch(`${API_BASE_URL}/api/requests`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -169,7 +169,7 @@ const handleSubmit = async (event) => {
 
     // Refresh dashboard data from the database
     const dashboardResponse = await fetch(
-      "http://localhost:5000/api/dashboard"
+      `${API_BASE_URL}/api/dashboard`
     );
 
     if (!dashboardResponse.ok) {
@@ -215,7 +215,7 @@ const handleSubmit = async (event) => {
 const dispatchAmbulance = async (requestId) => {
   try {
     const response = await fetch(
-      `http://localhost:5000/api/requests/${requestId}/dispatch`,
+      `${API_BASE_URL}/api/requests/${requestId}/dispatch`,
       {
         method: "POST",
       }
@@ -228,7 +228,7 @@ const dispatchAmbulance = async (requestId) => {
     }
 
     const dashboardResponse = await fetch(
-      "http://localhost:5000/api/dashboard"
+      `${API_BASE_URL}/api/dashboard`
     );
 
     if (!dashboardResponse.ok) {
@@ -286,7 +286,7 @@ rawStatus: item.status,
 const completeRequest = async (requestId) => {
   try {
     const response = await fetch(
-      `http://localhost:5000/api/requests/${requestId}/complete`,
+      `${API_BASE_URL}/api/requests/${requestId}/complete`,
       {
         method: "POST",
       }
@@ -299,7 +299,7 @@ const completeRequest = async (requestId) => {
     }
 
     const dashboardResponse = await fetch(
-      "http://localhost:5000/api/dashboard"
+      `${API_BASE_URL}/api/dashboard`
     );
 
     if (!dashboardResponse.ok) {
@@ -528,7 +528,7 @@ const addAmbulance = async () => {
   if (!zone) return;
 
   try {
-    const response = await fetch("http://localhost:5000/api/ambulances", {
+    const response = await fetch(`${API_BASE_URL}/api/ambulances`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -568,7 +568,7 @@ const editAmbulance = async (ambulance) => {
 
   try {
     const response = await fetch(
-      `http://localhost:5000/api/ambulances/${ambulance.dbId}`,
+      `${API_BASE_URL}/api/ambulances/${ambulance.dbId}`,
       {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
@@ -602,7 +602,7 @@ const changeAmbulanceStatus = async (ambulance) => {
 
   try {
     const response = await fetch(
-      `http://localhost:5000/api/ambulances/${ambulance.dbId}/status`,
+      `${API_BASE_URL}/api/ambulances/${ambulance.dbId}/status`,
       {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
@@ -631,7 +631,7 @@ const toggleAmbulanceActive = async (ambulance) => {
 
   try {
     const response = await fetch(
-      `http://localhost:5000/api/ambulances/${ambulance.dbId}/active`,
+      `${API_BASE_URL}/api/ambulances/${ambulance.dbId}/active`,
       {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
@@ -662,7 +662,7 @@ const toggleAmbulanceActive = async (ambulance) => {
 
   try {
     const response = await fetch(
-      `http://localhost:5000/api/hospitals/${hospital.id}/resources`,
+      `${API_BASE_URL}/api/hospitals/${hospital.id}/resources`,
       {
         method: "PUT",
         headers: {
@@ -684,7 +684,7 @@ const toggleAmbulanceActive = async (ambulance) => {
     }
 
     const dashboardResponse = await fetch(
-      "http://localhost:5000/api/dashboard"
+      `${API_BASE_URL}/api/dashboard`
     );
     const dashboardData = await dashboardResponse.json();
 

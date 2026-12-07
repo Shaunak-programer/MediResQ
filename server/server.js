@@ -1,18 +1,14 @@
 
 const express = require("express");
 const cors = require("cors");
-const Database = require("better-sqlite3");
-const path = require("path");
+const db = require("./database/db");
 
 const app = express();
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 
 app.use(cors());
 app.use(express.json());
 
-const db = new Database(
-  path.join(__dirname, "database", "medresq.db")
-);
 
 db.pragma("foreign_keys = ON");
 // Ambulance management database migrations
@@ -604,6 +600,6 @@ app.put("/api/hospitals/:id/resources", (req, res) => {
 });
 
 // Start server
-app.listen(PORT, () => {
-  console.log(`MedResQ API running at http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`MedResQ API running on port ${PORT}`);
 });
