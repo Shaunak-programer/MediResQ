@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# SQLite databases and runtime files
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/*.db-journal
+
+# Build output
+dist/
+**/dist/
+dist-ssr/
+
+# Logs
+logs/
+*.log
+
+# Local files
+*.local
+.DS_Store
